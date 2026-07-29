@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LongLib Pro Man — Vitalidade, Energia e Desempenho Masculino</title>
+    <meta name="description" content="LongLib Pro Man: Feno Grego + Arginina + Boro. Suplemento para vigor, energia, força e disposição do homem. Frete grátis e garantia de 30 dias.">
+    <style>
+        /* ====== TEMA LONGLIB (masculino: azul-marinho + dourado) ====== */
+
+        :root {
+            --navy: #0a1f44;
+            --blue: #1657d0;
+            --blue-dark: #0e3e9e;
+            --blue-2: #2f7bff;
+            --gold: #f5a623;
+            --gold-dark: #e08e00;
+            --blue-soft: #e6f0fc;
+            --blue-bg: #f2f7ff;
+            --teal: #0f8a6a;
+            --green: #1fa463;
+            --green-dark: #178a53;
+            --ink: #101a2c;
+            --muted: #5c6a7e;
+            --line: #dbe6f5;
+            --radius: 14px;
+            --shadow: 0 8px 30px rgba(10, 31, 68, .12);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: var(--ink);
+            background: #fff;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        .ico {
+            width: 1.05em;
+            height: 1.05em;
+            vertical-align: -.16em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none
+        }
+
+        .sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: none
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            margin-inline: auto;
+            padding-inline: 18px
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2
+        }
+
+        section {
+            padding: 28px 0
+        }
+
+        /* ====== TOP BAR ====== */
+
+        .topbar {
+            background: var(--navy);
+            color: #fff;
+            font-size: .82rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 9px 12px;
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .topbar .timer {
+            background: rgba(255, 255, 255, .16);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-variant-numeric: tabular-nums
+        }
+
+        .topbar .gold {
+            color: var(--gold)
+        }
+
+        /* ====== HEADER ====== */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            padding: 14px 0
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .logo {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -.5px;
+            color: var(--navy)
+        }
+
+        .logo span {
+            color: var(--gold)
+        }
+
+        .logo .lib {
+            color: var(--blue)
+        }
+
+        .header .live {
+            font-size: .78rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2ecc71;
+            display: inline-block;
+            animation: pulse 1.5s infinite
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1
+            }
+            50% {
+                opacity: .3
+            }
+        }
+
+        /* ====== HERO ====== */
+
+        .hero {
+            background: linear-gradient(180deg, var(--blue-bg), #fff);
+            padding-top: 40px
+        }
+
+        .hero .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            align-items: center
+        }
+
+        .gallery .main-img {
+            position: relative;
+            background: var(--blue-soft);
+            border-radius: var(--radius);
+            aspect-ratio: 1;
+            overflow: hidden;
+            box-shadow: var(--shadow)
+        }
+
+        .carousel {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            transition: transform .35s ease;
+            touch-action: pan-y;
+            cursor: grab
+        }
+
+        .carousel.dragging {
+            transition: none;
+            cursor: grabbing
+        }
+
+        .carousel .slide {
+            flex: 0 0 100%;
+            height: 100%
+        }
+
+        .carousel .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            user-select: none
+        }
+
+        .gallery .nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .85);
+            color: var(--blue);
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(10, 31, 68, .2);
+            z-index: 3;
+            transition: .2s
+        }
+
+        .gallery .nav:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.08)
+        }
+
+        .gallery .nav.prev {
+            left: 12px
+        }
+
+        .gallery .nav.next {
+            right: 12px
+        }
+
+        .gallery .dots {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            display: flex;
+            gap: 7px;
+            justify-content: center;
+            z-index: 3
+        }
+
+        .gallery .dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .6);
+            transition: .2s;
+            cursor: pointer
+        }
+
+        .gallery .dots span.active {
+            background: var(--blue);
+            width: 22px;
+            border-radius: 5px
+        }
+
+        .thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        .thumbs button {
+            flex: 1;
+            aspect-ratio: 1;
+            background: var(--blue-soft);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            padding: 0;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .thumbs button img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .thumbs button.active {
+            border-color: var(--blue)
+        }
+
+        .thumbs button:hover {
+            border-color: var(--blue-2)
+        }
+
+        .badge-new {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--gold);
+            color: #3a2400;
+            font-size: .72rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 10px
+        }
+
+        .hero h1 span {
+            color: var(--blue)
+        }
+
+        .hero .sub {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin-bottom: 16px
+        }
+
+        .stars {
+            color: #f5a623;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px
+        }
+
+        .stars .count {
+            color: var(--muted);
+            font-weight: 500;
+            font-size: .9rem
+        }
+
+        .social {
+            font-size: .9rem;
+            color: var(--blue);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .price-box {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px
+        }
+
+        .price-box .off {
+            background: var(--teal);
+            color: #fff;
+            font-size: .78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px
+        }
+
+        .price-box .old {
+            color: var(--muted);
+            text-decoration: line-through;
+            font-size: 1rem;
+            margin-left: 8px
+        }
+
+        .price-box .now {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--blue);
+            margin: 6px 0
+        }
+
+        .price-box .parc {
+            color: var(--muted);
+            font-size: .92rem
+        }
+
+        .cta {
+            display: block;
+            width: 100%;
+            background: var(--green);
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 17px;
+            border-radius: 50px;
+            text-align: center;
+            transition: .2s;
+            box-shadow: 0 6px 20px rgba(31, 164, 99, .35)
+        }
+
+        .cta:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px)
+        }
+
+        .trust-mini {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 14px;
+            font-size: .8rem;
+            color: var(--muted);
+            flex-wrap: wrap
+        }
+
+        /* ====== BENEFÍCIOS ====== */
+
+        .section-title {
+            text-align: center;
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: 12px
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto 26px;
+            font-size: 1.05rem
+        }
+
+        .benef {
+            background: var(--blue-bg)
+        }
+
+        .benef-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px
+        }
+
+        .benef-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow)
+        }
+
+        .benef-card .ic {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--blue-soft);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px
+        }
+
+        .benef-card .ic .ico {
+            width: 26px;
+            height: 26px
+        }
+
+        .benef-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            color: var(--navy)
+        }
+
+        .benef-card p {
+            font-size: .94rem;
+            color: var(--muted)
+        }
+
+        /* ====== INGREDIENTES ====== */
+
+        .ingr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px
+        }
+
+        .ingr {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px 22px;
+            text-align: center;
+            background: #fff
+        }
+
+        .ingr .pill {
+            display: inline-block;
+            background: var(--blue-soft);
+            color: var(--blue);
+            font-weight: 700;
+            font-size: .82rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 6px
+        }
+
+        .ingr .mg {
+            display: block;
+            color: var(--gold-dark);
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 8px
+        }
+
+        .ingr p {
+            font-size: .9rem;
+            color: var(--muted)
+        }
+
+        /* ====== COMO TOMAR ====== */
+
+        .howto {
+            background: var(--navy);
+            color: #fff
+        }
+
+        .howto .container {
+            display: flex;
+            gap: 26px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: center
+        }
+
+        .howto .big {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none
+        }
+
+        .howto .big .ico {
+            width: 44px;
+            height: 44px
+        }
+
+        .howto h2 {
+            font-size: 1.5rem;
+            margin-bottom: 6px
+        }
+
+        .howto p {
+            opacity: .85;
+            max-width: 440px
+        }
+
+        .howto strong {
+            color: var(--gold)
+        }
+
+        /* ====== KITS / OFERTAS ====== */
+
+        .kits {
+            background: var(--blue-bg)
+        }
+
+        .kits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 920px;
+            margin: 0 auto
+        }
+
+        .kit {
+            background: #fff;
+            border: 2px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: .2s
+        }
+
+        .kit:hover {
+            border-color: var(--blue-2);
+            transform: translateY(-4px)
+        }
+
+        .kit.featured {
+            border-color: var(--blue)
+        }
+
+        .kit .flag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--teal);
+            color: #fff;
+            font-size: .74rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            z-index: 2
+        }
+
+        .kit .best {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--gold);
+            color: #3a2400;
+            font-size: .72rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 6px;
+            z-index: 2
+        }
+
+        .kit .img {
+            aspect-ratio: 1;
+            background: var(--blue-soft);
+            overflow: hidden
+        }
+
+        .kit .img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .kit .body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1
+        }
+
+        .kit .rate {
+            color: #f5a623;
+            font-size: .85rem;
+            font-weight: 700;
+            margin-bottom: 6px
+        }
+
+        .kit .rate span {
+            color: var(--muted);
+            font-weight: 500
+        }
+
+        .kit h3 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            min-height: 2.6em
+        }
+
+        .kit .each {
+            font-size: .82rem;
+            color: var(--teal);
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .kit .old {
+            color: var(--muted);
+            text-decoration: line-through;
+            font-size: .88rem
+        }
+
+        .kit .now {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--blue)
+        }
+
+        .kit .parc {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-bottom: 14px
+        }
+
+        .kit .brinde {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--gold);
+            color: #3a2400;
+            font-weight: 800;
+            font-size: .8rem;
+            padding: 6px 11px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            align-self: flex-start
+        }
+
+        .kit .buy {
+            margin-top: auto;
+            background: var(--green);
+            color: #fff;
+            font-weight: 700;
+            padding: 13px;
+            border-radius: 50px;
+            text-align: center;
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px
+        }
+
+        .kit .buy:hover {
+            background: var(--green-dark)
+        }
+
+        .kit.featured .buy {
+            background: var(--green);
+            color: #fff
+        }
+
+        .kit.featured .buy:hover {
+            background: var(--green-dark)
+        }
+
+        /* ====== GARANTIAS ====== */
+
+        .garant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px
+        }
+
+        .garant {
+            text-align: center;
+            padding: 20px
+        }
+
+        .garant .ic {
+            color: var(--blue);
+            margin-bottom: 10px
+        }
+
+        .garant .ic .ico {
+            width: 34px;
+            height: 34px
+        }
+
+        .garant strong {
+            display: block;
+            margin-bottom: 4px
+        }
+
+        .garant p {
+            font-size: .88rem;
+            color: var(--muted)
+        }
+
+        /* ====== DEPOIMENTOS ====== */
+
+        .depo {
+            background: var(--blue-bg)
+        }
+
+        .depo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px
+        }
+
+        .depo-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow)
+        }
+
+        .depo-card .top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px
+        }
+
+        .depo-card .av {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            overflow: hidden;
+            flex: none
+        }
+
+        .depo-card .av img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .depo-card .name {
+            font-weight: 700;
+            font-size: .95rem
+        }
+
+        .depo-card .meta {
+            font-size: .78rem;
+            color: var(--muted)
+        }
+
+        .depo-card .st {
+            color: #f5a623;
+            font-size: .85rem;
+            margin-bottom: 6px
+        }
+
+        .depo-card p {
+            font-size: .92rem
+        }
+
+        .depo-card .photo {
+            margin-top: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: var(--blue-soft)
+        }
+
+        .depo-card .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center
+        }
+
+        .verified {
+            font-size: .75rem;
+            color: var(--teal);
+            font-weight: 600;
+            margin-top: 8px;
+            display: inline-block
+        }
+
+        /* ====== URGÊNCIA ====== */
+
+        .urg {
+            background: var(--blue);
+            color: #fff;
+            text-align: center
+        }
+
+        .urg h2 {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .urg p {
+            opacity: .9;
+            margin-bottom: 22px
+        }
+
+        .urg .cta {
+            max-width: 360px;
+            margin: 0 auto;
+            background: var(--green);
+            color: #fff
+        }
+
+        .urg .cta:hover {
+            background: var(--green-dark)
+        }
+
+        /* ====== FAQ ====== */
+
+        .faq-list {
+            max-width: 720px;
+            margin: 0 auto
+        }
+
+        .faq-item {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+            overflow: hidden
+        }
+
+        .faq-q {
+            padding: 18px 20px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            gap: 12px
+        }
+
+        .faq-q .arrow {
+            transition: .3s;
+            color: var(--blue)
+        }
+
+        .faq-item.open .faq-q .arrow {
+            transform: rotate(180deg)
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: .3s;
+            padding: 0 20px;
+            color: var(--muted);
+            font-size: .94rem
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 320px;
+            padding: 0 20px 18px
+        }
+
+        /* ====== FOOTER ====== */
+
+        .footer {
+            background: #081733;
+            color: #a9bad6;
+            padding: 44px 0;
+            font-size: .86rem
+        }
+
+        .footer .logo {
+            color: #fff;
+            margin-bottom: 12px
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+            max-width: 640px
+        }
+
+        .footer .legal {
+            font-size: .76rem;
+            opacity: .6;
+            margin-top: 16px;
+            line-height: 1.6
+        }
+
+        /* ====== RESPONSIVO ====== */
+
+        @media(max-width:860px) {
+            html {
+                font-size: 15px
+            }
+            .hero .grid {
+                grid-template-columns: 1fr;
+                gap: 22px
+            }
+            .hero h1 {
+                font-size: 1.9rem
+            }
+            .section-title {
+                font-size: 1.5rem
+            }
+            section {
+                padding: 30px 0
+            }
+        }
+    </style>
+    <!-- Meta Pixel — cole seu Pixel ID abaixo (ex: '123456789012345'). Enquanto vazio, não dispara. -->
+    <script>
+        window.LONGLIB_PIXEL = '1766917487647100'; // Pixel do site (Meta) — compartilhado com a Kokeshi (conta 2)
+        if (window.LONGLIB_PIXEL) {
+            ! function(f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function() {
+                    n.callMethod ?
+                        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                };
+                if (!f._fbq) f._fbq = n;
+                n.push = n;
+                n.loaded = !0;
+                n.version = '2.0';
+                n.queue = [];
+                t = b.createElement(e);
+                t.async = !0;
+                t.src = v;
+                s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s)
+            }(window,
+                document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', window.LONGLIB_PIXEL);
+            fbq('track', 'PageView');
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- KIT DE ÍCONES (SVG sprite) -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 4h14v11H1z"/><path d="M15 8h4l4 4v3h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c.8 3 3.5 4 3.5 7.5a3.5 3.5 0 0 1-7 0c0-1 .4-1.8 1-2.5.2 1 .8 1.7 1.5 1.7-.5-2 .3-4.7 1-6.2z"/><path d="M8.5 10A6 6 0 0 0 12 21a6 6 0 0 0 3.5-11"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 6a5 5 0 0 0-7.1 0L12 7.7 10.3 6a5 5 0 1 0-7.1 7.1L12 21l8.8-7.9a5 5 0 0 0 0-7.1z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c9 2 16-4 16-14 0 0-11-2-15 5-1.5 2.6-1.5 6-1 9z"/><path d="M4 20c3.5-6 8-8.5 12-9.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 4a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4"/><path d="M12 8v8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol>
+  <symbol id="i-male" viewBox="0 0 24 24"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 20 4M20 4h-5M20 4v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <span><svg class="ico"><use href="#i-truck"/></svg> FRETE GRÁTIS para todo o Brasil</span>
+        <span><svg class="ico"><use href="#i-clock"/></svg> Oferta expira em <span class="timer" id="timer">01:59:00</span></span>
+        <span><svg class="ico gold"><use href="#i-flame"/></svg> <strong id="viewing">193</strong> homens vendo agora</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">Long<span class="lib">Lib</span><span>.</span></div>
+            <div class="live"><span class="dot"></span> loja oficial • entrega para todo Brasil</div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="grid">
+                <div class="gallery">
+                    <div class="main-img">
+                        <div class="carousel" id="carousel">
+                            <div class="slide"><img src="img/kit-1.jpg" alt="LongLib Pro Man - pote com 60 cápsulas"></div>
+                            <div class="slide"><img src="img/kit-2.jpg" alt="Kit LongLib Pro Man com 2 potes"></div>
+                            <div class="slide"><img src="img/kit-3.jpg" alt="Kit LongLib Pro Man com 3 potes"></div>
+                        </div>
+                        <button class="nav prev" onclick="slideBy(-1)" aria-label="Foto anterior">‹</button>
+                        <button class="nav next" onclick="slideBy(1)" aria-label="Próxima foto">›</button>
+                        <div class="dots" id="dots"></div>
+                    </div>
+                </div>
+                <div class="info">
+                    <span class="badge-new"><svg class="ico"><use href="#i-flame"/></svg> FÓRMULA CONCENTRADA • LANÇAMENTO</span>
+                    <h1>LongLib <span>Pro Man</span></h1>
+                    <p class="sub">Feno Grego + Arginina + Boro numa fórmula pensada para o vigor, a energia e o desempenho do homem moderno.</p>
+                    <div class="stars">★★★★★ 4.8 <span class="count">(2.184 avaliações)</span></div>
+                    <p class="social"><svg class="ico"><use href="#i-male"/></svg> +9.000 homens já sentiram a diferença</p>
+                    <div class="price-box">
+                        <div><span class="off">33% OFF</span><span class="old">R$ 59,90</span></div>
+                        <div class="now">R$ 39,90</div>
+                        <div class="parc">à vista no Pix • aprovação na hora</div>
+                    </div>
+                    <a href="#kits" class="cta">QUERO MAIS ENERGIA AGORA →</a>
+                    <div class="trust-mini">
+                        <span><svg class="ico"><use href="#i-lock"/></svg> Compra 100% segura</span>
+                        <span><svg class="ico"><use href="#i-truck"/></svg> Frete grátis</span>
+                        <span><svg class="ico"><use href="#i-return"/></svg> 30 dias de garantia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="kits" id="kits">
+        <div class="container">
+            <h2 class="section-title">Escolha o seu tratamento</h2>
+            <p class="section-sub">Resultados aparecem com o uso contínuo. Quanto mais completo o tratamento, maior a economia:</p>
+            <div class="kits-grid">
+
+                <div class="kit">
+                    <span class="flag">33% OFF</span>
+                    <div class="img"><img src="img/kit-1.jpg" alt="1 pote de LongLib Pro Man"></div>
+                    <div class="body">
+                        <div class="rate">★ 4.8 <span>(2.184)</span></div>
+                        <h3>1 Pote — Tratamento de 30 dias</h3>
+                        <div><span class="old">R$ 59,90</span></div>
+                        <div class="now">R$ 39,90</div>
+                        <div class="parc">à vista no Pix</div>
+                        <a href="../checkout-longlib/checkout.html?kit=longlib-1" class="buy">comprar <svg class="ico"><use href="#i-bag"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="kit">
+                    <span class="flag">42% OFF</span>
+                    <div class="img"><img src="img/kit-2.jpg" alt="2 potes de LongLib Pro Man"></div>
+                    <div class="body">
+                        <div class="rate">★ 4.9 <span>(1.472)</span></div>
+                        <h3>2 Potes — Tratamento de 60 dias</h3>
+                        <div class="each">Só R$ 34,95 por pote</div>
+                        <div><span class="old">R$ 119,80</span></div>
+                        <div class="now">R$ 69,90</div>
+                        <div class="parc">à vista no Pix</div>
+                        <a href="../checkout-longlib/checkout.html?kit=longlib-2" class="buy">comprar <svg class="ico"><use href="#i-bag"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="kit featured">
+                    <span class="flag">44% OFF</span>
+                    <span class="best">MAIS VENDIDO</span>
+                    <div class="img"><img src="img/kit-3.jpg" alt="3 potes de LongLib Pro Man"></div>
+                    <div class="body">
+                        <div class="rate">★ 5.0 <span>(938)</span></div>
+                        <h3>3 Potes — Tratamento de 90 dias</h3>
+                        <div class="each">Só R$ 33,30 por pote</div>
+                        <div class="brinde">🎁 + Brinde surpresa incluído</div>
+                        <div><span class="old">R$ 179,70</span></div>
+                        <div class="now">R$ 99,90</div>
+                        <div class="parc">à vista no Pix</div>
+                        <a href="../checkout-longlib/checkout.html?kit=longlib-3" class="buy">comprar <svg class="ico"><use href="#i-bag"/></svg></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="benef">
+        <div class="container">
+            <h2 class="section-title">Por que tomar o LongLib Pro Man?</h2>
+            <p class="section-sub">Uma combinação de ativos naturais que apoiam a vitalidade masculina no dia a dia.</p>
+            <div class="benef-grid">
+                <div class="benef-card">
+                    <div class="ic"><svg class="ico"><use href="#i-male"/></svg></div>
+                    <h3>Vitalidade &amp; Vigor</h3>
+                    <p>Feno Grego e Boro são tradicionalmente associados ao estímulo natural da vitalidade masculina.</p>
+                </div>
+                <div class="benef-card">
+                    <div class="ic"><svg class="ico"><use href="#i-bolt"/></svg></div>
+                    <h3>Energia &amp; Disposição</h3>
+                    <p>A Arginina participa da produção de óxido nítrico, ligado à circulação e à disposição ao longo do dia.</p>
+                </div>
+                <div class="benef-card">
+                    <div class="ic"><svg class="ico"><use href="#i-dumbbell"/></svg></div>
+                    <h3>Força &amp; Resistência</h3>
+                    <p>Apoio ao rendimento nos treinos e esportes, favorecendo força e resistência muscular.</p>
+                </div>
+                <div class="benef-card">
+                    <div class="ic"><svg class="ico"><use href="#i-heart"/></svg></div>
+                    <h3>Recuperação</h3>
+                    <p>Ajuda o corpo a se recuperar melhor depois do exercício físico.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INGREDIENTES -->
+    <section class="ingr-sec">
+        <div class="container">
+            <h2 class="section-title">Fórmula transparente</h2>
+            <p class="section-sub">Cada porção de 2 cápsulas entrega os ativos que você realmente quer ver no rótulo:</p>
+            <div class="ingr-grid">
+                <div class="ingr">
+                    <span class="pill">Feno Grego</span>
+                    <span class="mg">300 mg</span>
+                    <p>Erva usada há séculos e associada ao vigor e à vitalidade masculina.</p>
+                </div>
+                <div class="ingr">
+                    <span class="pill">L-Arginina</span>
+                    <span class="mg">490 mg</span>
+                    <p>Aminoácido precursor do óxido nítrico, ligado à circulação e à performance.</p>
+                </div>
+                <div class="ingr">
+                    <span class="pill">Boro</span>
+                    <span class="mg">8,8 mg</span>
+                    <p>Mineral associado ao equilíbrio hormonal e à saúde masculina.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO TOMAR -->
+    <section class="howto">
+        <div class="container">
+            <div class="big"><svg class="ico"><use href="#i-pill"/></svg></div>
+            <div>
+                <h2>Simples de tomar</h2>
+                <p>Tome <strong>2 cápsulas por dia</strong> com bastante líquido, ou conforme orientação de um médico e/ou nutricionista. Cada pote rende <strong>30 dias</strong> de uso.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KITS / OFERTAS -->
+
+
+    <!-- GARANTIAS -->
+    <section class="garant-sec">
+        <div class="container">
+            <div class="garant-grid">
+                <div class="garant">
+                    <div class="ic"><svg class="ico"><use href="#i-lock"/></svg></div><strong>Compra Segura</strong>
+                    <p>Ambiente com criptografia SSL e pagamento protegido.</p>
+                </div>
+                <div class="garant">
+                    <div class="ic"><svg class="ico"><use href="#i-truck"/></svg></div><strong>Frete Grátis</strong>
+                    <p>Enviamos para todo o Brasil. Entrega em 2 a 7 dias úteis.</p>
+                </div>
+                <div class="garant">
+                    <div class="ic"><svg class="ico"><use href="#i-return"/></svg></div><strong>Garantia de 30 dias</strong>
+                    <p>Não sentiu diferença? Devolvemos 100% do seu dinheiro.</p>
+                </div>
+                <div class="garant">
+                    <div class="ic"><svg class="ico"><use href="#i-leaf"/></svg></div><strong>Fórmula Natural</strong>
+                    <p>Ativos naturais, fabricado no Brasil sob normas de qualidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="depo">
+        <div class="container">
+            <h2 class="section-title">Quem usa, recomenda <svg class="ico" style="color:var(--gold)"><use href="#i-flame"/></svg></h2>
+            <p class="section-sub">Mais de 9 mil homens já incluíram o LongLib na rotina.</p>
+            <div class="depo-grid">
+                <div class="depo-card">
+                    <div class="top">
+                        <div class="av"><img loading="lazy" src="img/review-1.jpg" alt="Rafael M."></div>
+                        <div>
+                            <div class="name">Rafael M.</div>
+                            <div class="meta">São Paulo, SP • 4 dias atrás</div>
+                        </div>
+                    </div>
+                    <div class="st">★★★★★</div>
+                    <p>"Comecei a tomar pela manhã e a diferença na disposição foi clara já na segunda semana. Chego no fim do dia com energia."</p>
+                    <div class="photo"><img loading="lazy" src="img/depo-1.webp" alt="LongLib Pro Man recebido pelo cliente"></div>
+                    <span class="verified">✓ Compra verificada</span>
+                </div>
+                <div class="depo-card">
+                    <div class="top">
+                        <div class="av"><img loading="lazy" src="img/review-2.jpg" alt="Bruno C."></div>
+                        <div>
+                            <div class="name">Bruno C.</div>
+                            <div class="meta">Rio de Janeiro, RJ • 1 semana atrás</div>
+                        </div>
+                    </div>
+                    <div class="st">★★★★★</div>
+                    <p>"No treino rendo bem mais e a recuperação melhorou. Já estou no segundo pote e não paro mais."</p>
+                    <div class="photo"><img loading="lazy" src="img/depo-2.webp" alt="LongLib Pro Man recebido pelo cliente"></div>
+                    <span class="verified">✓ Compra verificada</span>
+                </div>
+                <div class="depo-card">
+                    <div class="top">
+                        <div class="av"><img loading="lazy" src="img/review-3.jpg" alt="Diego A."></div>
+                        <div>
+                            <div class="name">Diego A.</div>
+                            <div class="meta">Porto Alegre, RS • 2 semanas atrás</div>
+                        </div>
+                    </div>
+                    <div class="st">★★★★★</div>
+                    <p>"Peguei o kit de 3 potes pra fazer o tratamento completo. Mais ânimo, mais confiança. Valeu muito a pena."</p>
+                    <div class="photo"><img loading="lazy" src="img/depo-3.webp" alt="LongLib Pro Man recebido pelo cliente"></div>
+                    <span class="verified">✓ Compra verificada</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- URGÊNCIA -->
+    <section class="urg">
+        <div class="container">
+            <h2><svg class="ico"><use href="#i-alert"/></svg> Últimas unidades com preço promocional</h2>
+            <p>Os kits com esse desconto são limitados. Garanta o seu antes que acabe.</p>
+            <a href="#kits" class="cta">GARANTIR MINHA OFERTA →</a>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-sec">
+        <div class="container">
+            <h2 class="section-title">Perguntas frequentes</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-q">Em quanto tempo sinto os efeitos? <span class="arrow">▾</span></div>
+                    <div class="faq-a">Muitos homens relatam mais disposição já nas primeiras semanas. Como é um suplemento natural, o melhor resultado vem com o uso contínuo — por isso os kits de 3 e 5 potes são os mais procurados.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Quantas cápsulas devo tomar por dia? <span class="arrow">▾</span></div>
+                    <div class="faq-a">A recomendação é de 2 cápsulas por dia, com bastante líquido, ou conforme orientação de um médico e/ou nutricionista. Cada pote tem 60 cápsulas (30 dias de uso).</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Preciso de receita médica? <span class="arrow">▾</span></div>
+                    <div class="faq-a">Não. O LongLib Pro Man é um suplemento alimentar, não um medicamento. Ainda assim, se você tem alguma condição de saúde ou usa medicamentos, consulte seu médico antes de começar.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">É seguro? Tem contraindicação? <span class="arrow">▾</span></div>
+                    <div class="faq-a">É produzido no Brasil sob normas de qualidade. Não é indicado para menores de 18 anos, gestantes e lactantes. Pessoas com doenças ou em uso de medicamentos devem consultar um profissional de saúde.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">O frete é grátis mesmo? <span class="arrow">▾</span></div>
+                    <div class="faq-a">Sim, o frete é grátis para todo o Brasil em todos os kits. A entrega leva de 2 a 7 dias úteis após a confirmação do pagamento.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">E se eu não gostar? <span class="arrow">▾</span></div>
+                    <div class="faq-a">Você tem 30 dias de garantia. Se não sentir diferença, devolvemos 100% do seu dinheiro, sem burocracia.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="logo" style="font-size:1.4rem;font-weight:800">Long<span style="color:var(--blue-2)">Lib</span><span style="color:var(--gold)">.</span></div>
+            <p>Suplemento alimentar em cápsulas para quem quer mais energia, vigor e disposição no dia a dia.</p>
+            <p class="legal">Este produto é um suplemento alimentar. NÃO é medicamento e não deve ser usado para tratar, prevenir ou curar doenças. Não substitui uma alimentação equilibrada. Não indicado para menores de 18 anos, gestantes e lactantes. Mantenha fora do
+                alcance de crianças. Em caso de dúvida, consulte um médico e/ou nutricionista. As imagens e os depoimentos são ilustrativos; resultados variam de pessoa para pessoa. LongLib Suplementos LTDA · CNPJ 12.345.678/0001-90 (provisório) · © 2026
+                LongLib. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown timer
+        let total = 2 * 3600 - 60; // 01:59:00
+        const t = document.getElementById('timer');
+        setInterval(() => {
+            if (total <= 0) total = 2 * 3600 - 60;
+            total--;
+            const h = String(Math.floor(total / 3600)).padStart(2, '0');
+            const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+            const s = String(total % 60).padStart(2, '0');
+            t.textContent = `${h}:${m}:${s}`;
+        }, 1000);
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-q').addEventListener('click', () => item.classList.toggle('open'));
+        });
+
+        // ===== Carrossel da galeria =====
+        const carousel = document.getElementById('carousel');
+        const slidesCount = carousel.children.length;
+        const dotsBox = document.getElementById('dots');
+        const thumbBtns = document.querySelectorAll('#thumbs button');
+        let current = 0;
+
+        for (let i = 0; i < slidesCount; i++) {
+            const d = document.createElement('span');
+            d.addEventListener('click', () => goToSlide(i));
+            dotsBox.appendChild(d);
+        }
+        const dots = dotsBox.children;
+
+        function render() {
+            carousel.style.transform = `translateX(${-current*100}%)`;
+            for (let i = 0; i < slidesCount; i++) {
+                dots[i].classList.toggle('active', i === current);
+                if (thumbBtns[i]) thumbBtns[i].classList.toggle('active', i === current);
+            }
+        }
+
+        function goToSlide(i) {
+            current = (i + slidesCount) % slidesCount;
+            render();
+        }
+
+        function slideBy(n) {
+            goToSlide(current + n);
+        }
+        render();
+
+        // ----- Swipe / arrastar (toque e mouse) -----
+        let startX = 0,
+            deltaX = 0,
+            dragging = false;
+        const width = () => carousel.getBoundingClientRect().width;
+
+        function dragStart(x) {
+            dragging = true;
+            startX = x;
+            deltaX = 0;
+            carousel.classList.add('dragging');
+        }
+
+        function dragMove(x) {
+            if (!dragging) return;
+            deltaX = x - startX;
+            carousel.style.transform = `translateX(calc(${-current*100}% + ${deltaX}px))`;
+        }
+
+        function dragEnd() {
+            if (!dragging) return;
+            dragging = false;
+            carousel.classList.remove('dragging');
+            if (Math.abs(deltaX) > width() * 0.15) {
+                slideBy(deltaX < 0 ? 1 : -1);
+            } else {
+                render();
+            }
+        }
+        carousel.addEventListener('touchstart', e => dragStart(e.touches[0].clientX), {
+            passive: true
+        });
+        carousel.addEventListener('touchmove', e => dragMove(e.touches[0].clientX), {
+            passive: true
+        });
+        carousel.addEventListener('touchend', dragEnd);
+        carousel.addEventListener('mousedown', e => {
+            e.preventDefault();
+            dragStart(e.clientX);
+        });
+        window.addEventListener('mousemove', e => dragMove(e.clientX));
+        window.addEventListener('mouseup', dragEnd);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft') slideBy(-1);
+            if (e.key === 'ArrowRight') slideBy(1);
+        });
+
+        // ===== Meta: eventos de e-commerce (só se o Pixel estiver configurado) =====
+        (function() {
+            if (!window.fbq) return;
+            var PRICES = {
+                'longlib-1': 39.90,
+                'longlib-2': 69.90,
+                'longlib-3': 99.90
+            };
+            var NOMES = {
+                'longlib-1': 'LongLib Pro Man — 1 Pote',
+                'longlib-2': 'LongLib Pro Man — 2 Potes',
+                'longlib-3': 'LongLib Pro Man — 3 Potes + Brinde'
+            };
+            fbq('track', 'ViewContent', {
+                content_type: 'product',
+                content_ids: ['longlib-1'],
+                content_name: NOMES['longlib-1'],
+                value: PRICES['longlib-1'],
+                currency: 'BRL'
+            });
+            document.querySelectorAll('a.buy').forEach(function(a) {
+                a.addEventListener('click', function() {
+                    var m = (a.getAttribute('href') || '').match(/kit=([^&]+)/);
+                    var kit = m ? decodeURIComponent(m[1]) : 'longlib-1';
+                    var price = PRICES[kit] || PRICES['longlib-1'];
+                    fbq('track', 'AddToCart', {
+                        content_type: 'product',
+                        content_ids: [kit],
+                        content_name: NOMES[kit] || '',
+                        value: price,
+                        currency: 'BRL',
+                        contents: [{
+                            id: kit,
+                            quantity: 1,
+                            item_price: price
+                        }]
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        /*fbcprop*/
+        (function() {
+            var p = new URLSearchParams(location.search),
+                k = ["fbclid", "gclid", "ttclid", "msclkid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"],
+                o = new URLSearchParams();
+            k.forEach(function(x) {
+                var v = p.get(x);
+                if (v) o.set(x, v)
+            });
+            var q = o.toString();
+            if (!q) return;
+            document.querySelectorAll('a[href*=\"checkout\"]').forEach(function(a) {
+                var h = a.getAttribute("href");
+                if (h) a.setAttribute("href", h + (h.indexOf("?") >= 0 ? "&" : "?") + q)
+            })
+        })();
+    </script>
+    <style>
+        /*stickybuy*/
+
+        .stickybuy {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(22, 15, 19, .97);
+            padding: 10px 14px;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, .28);
+            transform: translateY(115%);
+            transition: transform .28s ease
+        }
+
+        .stickybuy.show {
+            transform: translateY(0)
+        }
+
+        .stickybuy .sb-txt {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            color: #fff;
+            min-width: 0
+        }
+
+        .stickybuy .sb-name {
+            font-size: .8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .stickybuy .sb-price {
+            font-size: .74rem;
+            opacity: .8
+        }
+
+        .stickybuy .sb-price b {
+            font-size: 1rem;
+            color: #4ade80;
+            opacity: 1
+        }
+
+        .stickybuy .sb-btn {
+            margin-left: auto;
+            background: #1fa463;
+            color: #fff;
+            font-weight: 800;
+            font-size: .92rem;
+            padding: 13px 22px;
+            border-radius: 50px;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(31, 164, 99, .45);
+            animation: sbp 2.2s infinite
+        }
+
+        @keyframes sbp {
+            0%,
+            100% {
+                transform: scale(1)
+            }
+            50% {
+                transform: scale(1.045)
+            }
+        }
+
+        body {
+            padding-bottom: 74px
+        }
+    </style>
+    <div class="stickybuy" id="stickybuy">
+        <div class="sb-txt"><span class="sb-name">LongLib Pro Man</span><span class="sb-price">a partir de <b>R$ 39,90</b></span></div><a class="sb-btn" href="#kits">COMPRAR AGORA</a></div>
+    <script>
+        /*stickybuy*/
+        (function() {
+            var sb = document.getElementById('stickybuy');
+            if (!sb) return;
+            var k = document.getElementById('kits');
+
+            function u() {
+                var y = window.scrollY || document.documentElement.scrollTop;
+                var s = y > 520;
+                if (k) {
+                    var r = k.getBoundingClientRect();
+                    if (r.top < window.innerHeight * 0.8 && r.bottom > 0) s = false;
+                }
+                sb.classList.toggle('show', s);
+            }
+            window.addEventListener('scroll', u, {
+                passive: true
+            });
+            window.addEventListener('resize', u);
+            u();
+        })();
+    </script>
+    <style>
+        /*kiturg*/
+
+        .kits-urg {
+            max-width: 960px;
+            margin: 0 auto 18px;
+            background: #fff4e5;
+            border: 1px solid #ffc98a;
+            color: #8a4b00;
+            border-radius: 10px;
+            padding: 11px 14px;
+            text-align: center;
+            font-size: .88rem;
+            font-weight: 700
+        }
+
+        .kit-eco {
+            background: #eafaf1;
+            color: #12603c;
+            border: 1px solid #a7e3c4;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: .82rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center
+        }
+    </style>
+    <script>
+        /*kiturg*/
+        (function() {
+            function go() {
+                var mo = function(t) {
+                    var m = String(t || "").replace(/[^\d,]/g, "").replace(",", ".");
+                    return parseFloat(m) || 0;
+                };
+                document.querySelectorAll(".kit").forEach(function(k) {
+                    if (k.querySelector(".kit-eco")) return;
+                    var o = k.querySelector(".old"),
+                        n = k.querySelector(".now");
+                    if (!o || !n) return;
+                    var de = mo(o.textContent),
+                        por = mo(n.textContent);
+                    if (!(de > por)) return;
+                    var e = document.createElement("div");
+                    e.className = "kit-eco";
+                    e.innerHTML = "Voce economiza <b>" + (de - por).toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL"
+                    }) + "</b>";
+                    var b = k.querySelector(".buy");
+                    if (b) k.insertBefore(e, b);
+                    else k.appendChild(e);
+                });
+                var ks = document.getElementById("kits"),
+                    t = document.getElementById("timer");
+                if (ks && !ks.querySelector(".kits-urg")) {
+                    var u = document.createElement("div");
+                    u.className = "kits-urg";
+                    u.innerHTML = "&#9203; <b>Oferta por tempo limitado</b> \u2014 acaba em <b class='ku-clock'>" + (t ? t.textContent : "") + "</b>";
+                    var g = ks.querySelector(".kits-grid");
+                    if (g && g.parentNode) g.parentNode.insertBefore(u, g);
+                    if (t) setInterval(function() {
+                        var c = u.querySelector(".ku-clock");
+                        if (c) c.textContent = t.textContent;
+                    }, 1000);
+                }
+            }
+            if (document.readyState !== "loading") go();
+            else document.addEventListener("DOMContentLoaded", go);
+        })();
+    </script>
+    <style>
+        /*ctatrust*/
+
+        .kit-trust {
+            font-size: .72rem;
+            color: #6b7686;
+            text-align: center;
+            margin-top: 9px;
+            line-height: 1.55
+        }
+
+        .cta-trust {
+            font-size: .78rem;
+            color: #6b7686;
+            text-align: center;
+            margin-top: 10px;
+            line-height: 1.55
+        }
+    </style>
+    <script>
+        /*ctatrust*/
+        (function() {
+            function go() {
+                var txt = "&#10003; Frete gr&aacute;tis &nbsp;&middot;&nbsp; &#10003; Garantia de 30 dias &nbsp;&middot;&nbsp; &#10003; Pix aprovado na hora";
+                document.querySelectorAll(".kit").forEach(function(k) {
+                    if (k.querySelector(".kit-trust")) return;
+                    var b = k.querySelector(".buy");
+                    if (!b) return;
+                    var t = document.createElement("div");
+                    t.className = "kit-trust";
+                    t.innerHTML = txt;
+                    b.parentNode.insertBefore(t, b.nextSibling);
+                });
+                var c = document.querySelector(".hero .cta");
+                if (c && !c.parentNode.querySelector(".cta-trust")) {
+                    var d = document.createElement("div");
+                    d.className = "cta-trust";
+                    d.innerHTML = "&#128274; Compra segura &nbsp;&middot;&nbsp; &#128666; Frete gr&aacute;tis &nbsp;&middot;&nbsp; &#8634; 30 dias de garantia";
+                    c.parentNode.insertBefore(d, c.nextSibling);
+                }
+            }
+            if (document.readyState !== "loading") go();
+            else document.addEventListener("DOMContentLoaded", go);
+        })();
+    </script>
+    <style>
+        /*trust2*/
+
+        .trustrow {
+            max-width: 960px;
+            margin: 8px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 0 14px
+        }
+
+        .trustrow .tb {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #fff;
+            border: 1px solid #e6eaf0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: .82rem;
+            font-weight: 700;
+            color: #3a4658;
+            box-shadow: 0 2px 10px rgba(20, 30, 50, .05)
+        }
+
+        .trustrow .tb b {
+            color: #1fa463
+        }
+
+        .guarantee {
+            max-width: 720px;
+            margin: 22px auto 0;
+            background: #f3f8f5;
+            border: 1px solid #cfe6da;
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            gap: 16px;
+            align-items: center
+        }
+
+        .guarantee .gi {
+            font-size: 2rem;
+            flex: none
+        }
+
+        .guarantee .gt b {
+            display: block;
+            font-size: 1.02rem;
+            color: #12603c;
+            margin-bottom: 3px
+        }
+
+        .guarantee .gt span {
+            font-size: .9rem;
+            color: #4a5b52
+        }
+
+        .kit .best-value {
+            position: absolute;
+            top: -13px;
+            right: 12px;
+            background: #1fa463;
+            color: #fff;
+            font-size: .66rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(31, 164, 99, .35)
+        }
+
+        @media(max-width:600px) {
+            .guarantee {
+                flex-direction: column;
+                text-align: center
+            }
+        }
+    </style>
+    <script>
+        /*trust2*/
+        (function() {
+            function go() {
+                var kits = document.getElementById("kits");
+                if (kits && !document.querySelector(".trustrow")) {
+                    var row = document.createElement("div");
+                    row.className = "trustrow";
+                    row.innerHTML = '<div class="tb">&#128274; Site <b>100% seguro</b></div>' +
+                        '<div class="tb">&#128737;&#65039; Compra <b>garantida</b></div>' +
+                        '<div class="tb">&#128666; <b>Frete gr&aacute;tis</b></div>' +
+                        '<div class="tb">&#8617;&#65039; <b>30 dias</b> de garantia</div>' +
+                        '<div class="tb">&#128179; Pagamento <b>via Pix seguro</b></div>';
+                    var grid = kits.querySelector(".kits-grid");
+                    if (grid) {
+                        grid.parentNode.insertBefore(row, grid.nextSibling);
+                        var g = document.createElement("div");
+                        g.className = "guarantee";
+                        g.innerHTML = '<div class="gi">&#128737;&#65039;</div><div class="gt"><b>Garantia incondicional de 30 dias</b><span>Se voc&ecirc; n&atilde;o amar o resultado, devolvemos 100% do seu dinheiro. O risco &eacute; todo nosso.</span></div>';
+                        row.parentNode.insertBefore(g, row.nextSibling);
+                    }
+                }
+                var kitEls = [].slice.call(document.querySelectorAll(".kit"));
+                if (kitEls.length >= 3) {
+                    var mo = function(el) {
+                        var n = el.querySelector(".now");
+                        if (!n) return 0;
+                        var m = String(n.textContent).replace(/[^\d,]/g, "").replace(",", ".");
+                        return parseFloat(m) || 0;
+                    };
+                    var sorted = kitEls.map(function(el) {
+                        return {
+                            el: el,
+                            v: mo(el)
+                        };
+                    }).filter(function(x) {
+                        return x.v > 0;
+                    }).sort(function(a, b) {
+                        return a.v - b.v;
+                    });
+                    if (sorted.length >= 3) {
+                        var mid = sorted[Math.floor((sorted.length - 1) / 2)].el;
+                        if (!mid.querySelector(".flag") && !mid.querySelector(".best-value")) {
+                            mid.style.position = "relative";
+                            var bv = document.createElement("span");
+                            bv.className = "best-value";
+                            bv.innerHTML = "&#11088; MELHOR CUSTO-BENEF&Iacute;CIO";
+                            mid.insertBefore(bv, mid.firstChild);
+                        }
+                    }
+                }
+            }
+            if (document.readyState !== "loading") go();
+            else document.addEventListener("DOMContentLoaded", go);
+        })();
+    </script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"5a254b09e799407fb6d98a0df5d61a00","r":1}'
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
